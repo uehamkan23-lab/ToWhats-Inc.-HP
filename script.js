@@ -111,7 +111,7 @@
 
   function onScroll() {
     var vh = window.innerHeight;
-    if (header) { header.classList.toggle('is-scrolled', window.scrollY > 8); }
+    if (header) { header.classList.toggle('is-scrolled', window.scrollY > 40); }
 
     // Fade blocks in once they reach the lower part of the screen.
     for (var i = reveals.length - 1; i >= 0; i--) {
@@ -129,6 +129,19 @@
     window.requestAnimationFrame(function () { onScroll(); ticking = false; });
   }, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+
+  /* =========================================================
+     4. Photo rows: the arrow buttons move by one photo
+     ========================================================= */
+  $$('[data-scroll]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var track = btn.closest('section').querySelector('[data-scroller]');
+      if (!track) { return; }
+      var card = track.querySelector('li');
+      var step = card ? card.getBoundingClientRect().width + 20 : 320;
+      track.scrollBy({ left: step * Number(btn.getAttribute('data-scroll')), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
 
   /* ---------- boot ---------- */
   var year = $('#year');

@@ -98,24 +98,29 @@ mark { background: none; color: inherit; }
   -webkit-backdrop-filter: blur(10px);
           backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
-  transition: border-color .3s ease, box-shadow .3s ease;
+  transition: border-color .3s ease, box-shadow .3s ease, background-color .3s ease;
   padding-top: env(safe-area-inset-top, 0px);
 }
 .header.is-scrolled { border-bottom-color: var(--border); box-shadow: 0 4px 20px rgba(15, 26, 46, .05); }
 .header__bar {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 12px;
   height: var(--header-h);
   padding-inline: clamp(20px, 3vw, 40px);
 }
+
+/* logo: the mark, then both names of the group — 常奥 (kanji) / トワツ (reading) */
 .logo { display: inline-flex; align-items: center; gap: 12px; flex: none; margin-right: auto; }
 .logo img { width: 34px; height: auto; }
 .logo__name { display: grid; line-height: 1.25; }
-.logo__jp { font-weight: 700; font-size: 20px; letter-spacing: .14em; color: var(--ink); }
+.logo__jp { display: flex; align-items: baseline; gap: 6px; color: var(--ink); white-space: nowrap; }
+.logo__kanji { font-family: "Yuji Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 23px; line-height: 1.1; letter-spacing: .06em; color: var(--navy); }
+.logo__slash { font-size: 14px; color: #b7c2d3; }
+.logo__kana { font-weight: 700; font-size: 14px; letter-spacing: .14em; }
 .logo__sub { font-size: 11px; letter-spacing: .08em; color: var(--muted); }
 
-.nav { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 32px); }
+.nav { display: flex; align-items: center; gap: clamp(16px, 2vw, 30px); }
 .nav a {
   position: relative;
   font-weight: 500;
@@ -140,7 +145,8 @@ mark { background: none; color: inherit; }
 .nav a[aria-current="page"] { color: var(--blue); }
 .nav__contact { display: none; }
 
-.header__tools { display: flex; align-items: center; gap: 12px; }
+.header__util, .header__tools { display: flex; align-items: center; gap: 10px; }
+.util-btn, .site-search, .header__cta { display: none; }
 .pill--lang {
   min-width: 46px;
   height: 36px;
@@ -155,23 +161,6 @@ mark { background: none; color: inherit; }
   transition: border-color .2s ease;
 }
 .pill--lang:hover { border-color: var(--ink); }
-.header__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 20px;
-  border-radius: 4px;
-  background: var(--blue);
-  color: #fff;
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: .08em;
-  white-space: nowrap;
-  transition: background-color .2s ease;
-}
-.header__cta:hover { background: var(--blue-2); }
-.header__cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
 .burger {
   display: none;
@@ -198,9 +187,126 @@ mark { background: none; color: inherit; }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
-@media (max-width: 1080px) {
-  .header__cta { display: none; }
+/* ---------- PC: two rows on a light ground, like a town's tourism site ----------
+   row 1: the big name on the left; NajoshiteAI, site search and EN on the right
+   row 2: the menu in a white rounded bar; お問い合わせ in a navy pill on the right
+   after scrolling: one compact white row */
+@media (min-width: 961px) {
+  :root { --header-h: 148px; }
+  html { scroll-padding-top: 96px; }
+  .header { background: var(--mist); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .header__bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "logo util" "nav tools";
+    align-items: center;
+    column-gap: 24px;
+    row-gap: 12px;
+    height: auto;
+    min-height: var(--header-h);
+    max-width: 1480px;
+    margin-inline: auto;
+    padding: 16px clamp(24px, 3vw, 48px) 16px;
+  }
+  .logo { grid-area: logo; justify-self: start; gap: 14px; margin-right: 0; }
+  .logo img { width: 44px; }
+  .logo__jp { gap: 10px; }
+  .logo__kanji { font-size: 40px; }
+  .logo__slash { font-size: 20px; }
+  .logo__kana { font-size: 19px; }
+  .logo__sub { font-size: 12px; margin-top: 4px; }
+
+  .header__util { grid-area: util; justify-self: end; }
+  .util-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: .04em;
+    transition: background-color .2s ease;
+  }
+  .util-btn:hover { background: var(--blue-2); }
+  .util-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+  .site-search {
+    display: flex;
+    align-items: center;
+    width: 250px;
+    height: 42px;
+    padding: 0 6px 0 14px;
+    background: #fff;
+    border: var(--line);
+    border-radius: 8px;
+    transition: border-color .2s ease;
+  }
+  .site-search:focus-within { border-color: var(--blue); }
+  .site-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--ink); }
+  .site-search input::placeholder { color: #98a3b3; }
+  .site-search button { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: var(--blue); }
+  .site-search svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
+  .pill--lang { height: 42px; border-radius: 8px; }
+
+  .nav {
+    grid-area: nav;
+    justify-self: start;
+    padding: 2px 30px;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px rgba(15, 26, 46, .05);
+  }
+  .nav a { padding-block: 13px; }
+  .nav a::after { bottom: 8px; }
+
+  .header__tools { grid-area: tools; justify-self: end; }
+  .header__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 200px;
+    height: 50px;
+    padding: 0 30px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: .08em;
+    white-space: nowrap;
+    transition: background-color .2s ease;
+  }
+  .header__cta:hover { background: var(--blue); }
+  .header__cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* compact row once the page scrolls */
+  .header.is-scrolled { background: rgba(255, 255, 255, .97); }
+  .header.is-scrolled .header__bar {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "logo nav util tools";
+    min-height: 68px;
+    row-gap: 0;
+    padding-block: 10px;
+  }
+  .header.is-scrolled .logo img { width: 32px; }
+  .header.is-scrolled .logo__kanji { font-size: 27px; }
+  .header.is-scrolled .logo__slash { font-size: 15px; }
+  .header.is-scrolled .logo__kana { font-size: 14px; }
+  .header.is-scrolled .logo__sub,
+  .header.is-scrolled .util-btn,
+  .header.is-scrolled .site-search { display: none; }
+  .header.is-scrolled .nav { justify-self: center; padding: 0; background: none; box-shadow: none; }
+  .header.is-scrolled .header__cta { min-width: 0; height: 44px; padding: 0 24px; }
 }
+@media (min-width: 961px) and (max-width: 1240px) {
+  .header.is-scrolled .header__cta { display: none; }
+  .header.is-scrolled .nav { gap: 16px; }
+}
+
 @media (max-width: 960px) {
   :root { --header-h: 64px; }
   .burger { display: block; }
@@ -494,6 +600,38 @@ html[data-lang="en"] .hero__line { white-space: normal; }
 .hero-news .news-item__faces, .hero-news .news-item__go { display: none; }
 .hero-news .news-item__title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
 .hero-news .posts__note { padding: 0; }
+
+/* ---------- scene: a row of photos that scrolls sideways ---------- */
+.scene { overflow: hidden; }
+.scene__arrows { display: flex; gap: 10px; }
+.scene__arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.scene__arrow:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.scene__arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.scene__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(260px, 30vw, 440px);
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--maxw)) / 2));
+  padding: 4px max(var(--gutter), calc((100vw - var(--maxw)) / 2)) 16px;
+  scrollbar-width: thin;
+}
+.scene__item { scroll-snap-align: start; }
+.scene__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; background: var(--mist-2); }
+.scene__item figcaption { margin-top: 12px; font-weight: 700; font-size: 14.5px; letter-spacing: .04em; }
 
 /* ---------- pick up: NajoshiteAI ---------- */
 .pickup__card {

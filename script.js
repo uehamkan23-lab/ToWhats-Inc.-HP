@@ -130,19 +130,6 @@
   }, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
 
-  /* =========================================================
-     4. Photo rows: the arrow buttons move by one photo
-     ========================================================= */
-  $$('[data-scroll]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var track = btn.closest('section').querySelector('[data-scroller]');
-      if (!track) { return; }
-      var card = track.querySelector('li');
-      var step = card ? card.getBoundingClientRect().width + 20 : 320;
-      track.scrollBy({ left: step * Number(btn.getAttribute('data-scroll')), behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-  });
-
   /* ---------- boot ---------- */
   var year = $('#year');
   if (year) { year.textContent = String(new Date().getFullYear()); }

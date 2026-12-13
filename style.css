@@ -156,7 +156,7 @@ mark { background: none; color: inherit; }
 }
 .nav a:hover::after, .nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 .nav a[aria-current="page"] { color: var(--blue); }
-.nav__contact { display: none; }
+.nav__contact, .nav__brand { display: none; }
 
 .header__util, .header__tools { display: flex; align-items: center; gap: 10px; }
 .util-btn, .site-search, .header__cta { display: none; }
@@ -205,23 +205,33 @@ mark { background: none; color: inherit; }
    row 2: the menu in a white rounded bar; お問い合わせ in a navy pill on the right
    after scrolling: one compact white row */
 @media (min-width: 961px) {
-  :root { --header-h: 148px; }
+  :root {
+    --header-h: 152px;     /* 14 + 64 (row 1) + 10 + 52 (row 2) + 12 */
+    --header-lift: 76px;   /* how far the header slides up when compact: row 1 and the gaps above row 2 */
+    --glide: cubic-bezier(.22, .8, .26, 1);
+  }
   html { scroll-padding-top: 96px; }
-  .header { background: var(--mist); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .header {
+    background: var(--mist);
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+    transition: transform .55s var(--glide), background-color .55s var(--glide), box-shadow .55s var(--glide), border-color .55s var(--glide);
+    will-change: transform;
+  }
   .header__bar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 64px 52px;
     grid-template-areas: "logo util" "nav tools";
     align-items: center;
     column-gap: 24px;
-    row-gap: 12px;
-    height: auto;
-    min-height: var(--header-h);
+    row-gap: 10px;
+    height: var(--header-h);
     max-width: 1480px;
     margin-inline: auto;
-    padding: 16px clamp(24px, 3vw, 48px) 16px;
+    padding: 14px clamp(24px, 3vw, 48px) 12px;
   }
-  .logo { grid-area: logo; justify-self: start; gap: 14px; margin-right: 0; }
+  .logo { grid-area: logo; justify-self: start; gap: 14px; margin-right: 0; transition: opacity .4s ease; }
   .logo img { width: 44px; }
   .logo__jp { gap: 10px; }
   .logo__kanji { font-size: 40px; }
@@ -229,7 +239,7 @@ mark { background: none; color: inherit; }
   .logo__kana { font-size: 19px; }
   .logo__sub { font-size: 12px; margin-top: 4px; }
 
-  .header__util { grid-area: util; justify-self: end; }
+  .header__util { grid-area: util; justify-self: end; transition: opacity .4s ease; }
   .util-btn {
     display: inline-flex;
     align-items: center;
@@ -271,9 +281,27 @@ mark { background: none; color: inherit; }
     background: var(--gofun);
     border-radius: 999px;
     box-shadow: 0 2px 12px rgba(var(--kon-rgb), .05);
+    transition: box-shadow .55s var(--glide), padding .55s var(--glide);
   }
   .nav a { padding-block: 13px; }
   .nav a::after { bottom: 8px; }
+
+  /* the small 常奥 mark that grows in at the start of the menu in the compact header */
+  .nav .nav__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 0;
+    margin-right: 0;
+    padding-block: 0;
+    overflow: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transition: max-width .55s var(--glide), margin-right .55s var(--glide), opacity .4s ease;
+  }
+  .nav .nav__brand::after { display: none; }
+  .nav__brand img { width: 26px; height: auto; flex: none; }
+  .nav__brand span { font-family: "Yuji Syuku", "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 24px; line-height: 1; letter-spacing: .06em; color: var(--navy); }
 
   .header__tools { grid-area: tools; justify-self: end; }
   .header__cta {
@@ -291,33 +319,24 @@ mark { background: none; color: inherit; }
     font-size: 15px;
     letter-spacing: .08em;
     white-space: nowrap;
-    transition: background-color .2s ease;
+    transition: background-color .2s ease, height .55s var(--glide), min-width .55s var(--glide);
   }
   .header__cta:hover { background: var(--blue); }
   .header__cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* compact row once the page scrolls */
-  .header.is-scrolled { background: rgba(252, 250, 242, .97); }
-  .header.is-scrolled .header__bar {
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
-    grid-template-areas: "logo nav util tools";
-    min-height: 68px;
-    row-gap: 0;
-    padding-block: 10px;
+  /* compact: the whole header slides up by its top row, so only the menu row stays.
+     Everything here is a transition, so growing back is just as smooth. */
+  .header.is-scrolled {
+    transform: translateY(calc(-1 * var(--header-lift)));
+    background: rgba(252, 250, 242, .97);
+    border-bottom-color: var(--border);
+    box-shadow: 0 6px 24px rgba(var(--kon-rgb), .08);
   }
-  .header.is-scrolled .logo img { width: 32px; }
-  .header.is-scrolled .logo__kanji { font-size: 27px; }
-  .header.is-scrolled .logo__slash { font-size: 15px; }
-  .header.is-scrolled .logo__kana { font-size: 14px; }
-  .header.is-scrolled .logo__sub,
-  .header.is-scrolled .util-btn,
-  .header.is-scrolled .site-search { display: none; }
-  .header.is-scrolled .nav { justify-self: center; padding: 0; background: none; box-shadow: none; }
-  .header.is-scrolled .header__cta { min-width: 0; height: 44px; padding: 0 24px; }
-}
-@media (min-width: 961px) and (max-width: 1240px) {
-  .header.is-scrolled .header__cta { display: none; }
-  .header.is-scrolled .nav { gap: 16px; }
+  .header.is-scrolled .logo,
+  .header.is-scrolled .header__util { opacity: 0; pointer-events: none; }
+  .header.is-scrolled .nav { box-shadow: 0 0 0 rgba(var(--kon-rgb), 0); padding-left: 14px; }
+  .header.is-scrolled .nav .nav__brand { max-width: 120px; margin-right: 22px; opacity: 1; }
+  .header.is-scrolled .header__cta { height: 46px; min-width: 180px; }
 }
 
 @media (max-width: 960px) {

@@ -111,7 +111,13 @@
 
   function onScroll() {
     var vh = window.innerHeight;
-    if (header) { header.classList.toggle('is-scrolled', window.scrollY > 40); }
+    // Shrink after 60px, grow back under 20px: the gap stops the header flickering
+    // when the page rests near the edge.
+    if (header) {
+      var y = window.scrollY;
+      if (y > 60) { header.classList.add('is-scrolled'); }
+      else if (y < 20) { header.classList.remove('is-scrolled'); }
+    }
 
     // Fade blocks in once they reach the lower part of the screen.
     for (var i = reveals.length - 1; i >= 0; i--) {
